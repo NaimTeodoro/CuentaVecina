@@ -1,0 +1,311 @@
+{
+  "naturaleza": "Resultados de referencia calculados de forma independiente; no equivalen a pruebas ejecutadas de una aplicación.",
+  "precision": {
+    "motor": "Decimal, 50 dígitos",
+    "redondeo_monetario": "ROUND_HALF_UP a 2 decimales",
+    "politica": "Conservar principal exacto de gracia para calcular la cuota teórica. Redondear a centavos principal registrado y cuota regular; calcular cada interés sobre saldo monetario y redondearlo a centavos; amortización=cuota-interés; última cuota=saldo restante+interés.",
+    "conteo_dias": "30E/360 propuesto en parcial, no una variante expresamente nombrada por el enunciado."
+  },
+  "casos": [
+    {
+      "id": "A",
+      "titulo": "Pago único antes del corte, cancelado con mora",
+      "entradas": {
+        "capital": "100.00",
+        "fecha_compra": "2026-09-15",
+        "corte": "2026-09-20T23:59:59-05:00",
+        "fecha_vencimiento": "2026-09-26",
+        "fecha_pago_real": "2026-10-01",
+        "tipo_tasa_compensatoria": "EFECTIVA",
+        "periodo_tasa_compensatoria_dias": 30,
+        "tasa_compensatoria_fraccion": "0.02",
+        "tipo_tasa_moratoria": "EFECTIVA",
+        "periodo_tasa_moratoria_dias": 30,
+        "tasa_moratoria_fraccion": "0.03",
+        "moneda": "PEN",
+        "modalidad": "AL_CORTE"
+      },
+      "esperado": {
+        "dias_compensatorios": 11,
+        "interes_compensatorio_exacto": "0.7287388053829731238732117771479660707615418735900",
+        "interes_compensatorio": "0.73",
+        "base_mora": "100.73",
+        "dias_mora": 5,
+        "mora_exacta": "0.49746739720247163532332555007297117658323918619265",
+        "mora": "0.50",
+        "total_exigible": "101.23",
+        "imputacion": {
+          "mora": "0.50",
+          "interes_compensatorio": "0.73",
+          "capital": "100.00"
+        },
+        "saldo_tras_pago": "0.00"
+      }
+    },
+    {
+      "id": "B",
+      "titulo": "Método francés con once días de gracia total",
+      "entradas": {
+        "capital": "300.00",
+        "fecha_compra": "2026-09-15",
+        "corte": "2026-09-20T23:59:59-05:00",
+        "fin_gracia": "2026-09-26",
+        "tasa_efectiva_mensual_fraccion": "0.02",
+        "numero_cuotas": 3,
+        "limite_credito": "500.00",
+        "capital_previo_pendiente": "0.00",
+        "moneda": "PEN",
+        "modalidad": "CUOTAS"
+      },
+      "esperado": {
+        "dias_gracia": 11,
+        "principal_exacto": "302.18621641614891937161963533144389821228462562077",
+        "interes_gracia_exacto": "2.18621641614891937161963533144389821228462562077",
+        "interes_gracia_registrado": "2.19",
+        "principal_registrado": "302.19",
+        "cuota_teorica_exacta": "104.78448253514199530405101619749409107765721571878",
+        "cuota_regular": "104.78",
+        "ajuste_ultima_cuota": "0.01",
+        "cronograma": [
+          {
+            "numero": 1,
+            "fecha": "2026-10-26",
+            "saldo_inicial": "302.19",
+            "interes": "6.04",
+            "cuota": "104.78",
+            "amortizacion": "98.74",
+            "saldo_final": "203.45"
+          },
+          {
+            "numero": 2,
+            "fecha": "2026-11-26",
+            "saldo_inicial": "203.45",
+            "interes": "4.07",
+            "cuota": "104.78",
+            "amortizacion": "100.71",
+            "saldo_final": "102.74"
+          },
+          {
+            "numero": 3,
+            "fecha": "2026-12-26",
+            "saldo_inicial": "102.74",
+            "interes": "2.05",
+            "cuota": "104.79",
+            "amortizacion": "102.74",
+            "saldo_final": "0.00"
+          }
+        ],
+        "total_cuotas": "314.35",
+        "total_intereses_cronograma": "12.16",
+        "total_financiamiento_sobre_compra": "14.35",
+        "saldo_final": "0.00",
+        "credito_disponible_despues_compra": "197.81"
+      }
+    },
+    {
+      "id": "C",
+      "titulo": "Tasa nominal y compra posterior al corte",
+      "entradas": {
+        "capital": "300.00",
+        "fecha_compra": "2026-09-21",
+        "dia_corte": 20,
+        "hora_corte": "23:59:59",
+        "dia_pago": 26,
+        "tasa_nominal_anual_fraccion": "0.24",
+        "periodo_nominal_dias": 360,
+        "capitalizacion_dias": 30,
+        "numero_cuotas": 3,
+        "limite_credito": "500.00",
+        "capital_previo_pendiente": "0.00",
+        "moneda": "PEN",
+        "modalidad": "CUOTAS"
+      },
+      "esperado": {
+        "corte_asignado": "2026-10-20T23:59:59-05:00",
+        "fin_gracia": "2026-10-26",
+        "capitalizaciones_por_anio": "12",
+        "tasa_efectiva_mensual_fraccion": "0.02",
+        "dias_gracia": 35,
+        "principal_exacto": "307.01160243933898379409736774658947953044367213576",
+        "interes_gracia_exacto": "7.01160243933898379409736774658947953044367213576",
+        "interes_gracia_registrado": "7.01",
+        "principal_registrado": "307.01",
+        "cuota_teorica_exacta": "106.45770768574240109598956980513093987503041054105",
+        "cuota_regular": "106.46",
+        "ajuste_ultima_cuota": "-0.01",
+        "cronograma": [
+          {
+            "numero": 1,
+            "fecha": "2026-11-26",
+            "saldo_inicial": "307.01",
+            "interes": "6.14",
+            "cuota": "106.46",
+            "amortizacion": "100.32",
+            "saldo_final": "206.69"
+          },
+          {
+            "numero": 2,
+            "fecha": "2026-12-26",
+            "saldo_inicial": "206.69",
+            "interes": "4.13",
+            "cuota": "106.46",
+            "amortizacion": "102.33",
+            "saldo_final": "104.36"
+          },
+          {
+            "numero": 3,
+            "fecha": "2027-01-26",
+            "saldo_inicial": "104.36",
+            "interes": "2.09",
+            "cuota": "106.45",
+            "amortizacion": "104.36",
+            "saldo_final": "0.00"
+          }
+        ],
+        "total_cuotas": "319.37",
+        "total_intereses_cronograma": "12.36",
+        "total_financiamiento_sobre_compra": "19.37",
+        "saldo_final": "0.00",
+        "credito_disponible_despues_compra": "192.99"
+      }
+    },
+    {
+      "id": "D",
+      "titulo": "Tasa cero: rama sin división entre cero",
+      "entradas": {
+        "capital": "100.00",
+        "tasa_efectiva_mensual_fraccion": "0",
+        "dias_gracia": 11,
+        "numero_cuotas": 3,
+        "fin_gracia": "2026-09-26"
+      },
+      "esperado": {
+        "dias_gracia": 11,
+        "principal_exacto": "100.00000000000000000000000000000000000000000000000",
+        "interes_gracia_exacto": "0E-47",
+        "interes_gracia_registrado": "0.00",
+        "principal_registrado": "100.00",
+        "cuota_teorica_exacta": "33.333333333333333333333333333333333333333333333333",
+        "cuota_regular": "33.33",
+        "ajuste_ultima_cuota": "0.01",
+        "cronograma": [
+          {
+            "numero": 1,
+            "fecha": "2026-10-26",
+            "saldo_inicial": "100.00",
+            "interes": "0.00",
+            "cuota": "33.33",
+            "amortizacion": "33.33",
+            "saldo_final": "66.67"
+          },
+          {
+            "numero": 2,
+            "fecha": "2026-11-26",
+            "saldo_inicial": "66.67",
+            "interes": "0.00",
+            "cuota": "33.33",
+            "amortizacion": "33.33",
+            "saldo_final": "33.34"
+          },
+          {
+            "numero": 3,
+            "fecha": "2026-12-26",
+            "saldo_inicial": "33.34",
+            "interes": "0.00",
+            "cuota": "33.34",
+            "amortizacion": "33.34",
+            "saldo_final": "0.00"
+          }
+        ],
+        "total_cuotas": "100.00",
+        "total_intereses_cronograma": "0.00",
+        "total_financiamiento_sobre_compra": "0.00",
+        "saldo_final": "0.00"
+      }
+    }
+  ],
+  "validaciones": [
+    {
+      "id": "V01",
+      "escenario": "Pago completo del caso A",
+      "entrada": "Pago 101.23",
+      "esperado": "Aceptar; aplicar mora 0.50, compensatorio 0.73, capital 100.00; saldo 0.00."
+    },
+    {
+      "id": "V02",
+      "escenario": "Pago parcial del caso A",
+      "entrada": "Pago 101.22",
+      "esperado": "Rechazar; conservar obligación y no insertar pago."
+    },
+    {
+      "id": "V03",
+      "escenario": "Pago superior al importe exigible",
+      "entrada": "Pago 101.24",
+      "esperado": "Rechazar según política del parcial de coincidencia exacta; no insertar pago."
+    },
+    {
+      "id": "V04",
+      "escenario": "Límite de crédito excedido incluyendo gracia",
+      "entrada": "Capital previo 200.00 + nuevo principal 302.19; límite 500.00",
+      "esperado": "Rechazar compra; exposición 502.19, exceso 2.19; no crear obligaciones."
+    },
+    {
+      "id": "V05",
+      "escenario": "Exposición exactamente igual al límite",
+      "entrada": "Capital previo 197.81 + nuevo principal 302.19; límite 500.00",
+      "esperado": "Aceptar si demás datos son válidos; disponible 0.00."
+    },
+    {
+      "id": "V06",
+      "escenario": "Nominal y efectiva equivalentes",
+      "entrada": "Repetir caso B con TNA 24% capitalizable cada 30 d en vez de TEM 2%",
+      "esperado": "Mismo principal 302.19, cuotas 104.78/104.78/104.79 e intereses 6.04/4.07/2.05."
+    },
+    {
+      "id": "V07",
+      "escenario": "Compra exactamente al corte",
+      "entrada": "Corte 20/09/2026 18:00:00; compra 20/09/2026 18:00:00",
+      "esperado": "Ciclo septiembre; fin de gracia 26/09/2026;6 días financieros."
+    },
+    {
+      "id": "V08",
+      "escenario": "Compra después de la hora de corte",
+      "entrada": "Corte 20/09/2026 18:00:00; compra 20/09/2026 18:00:01",
+      "esperado": "Ciclo octubre; fin de gracia 26/10/2026;36 días financieros."
+    },
+    {
+      "id": "V09",
+      "escenario": "Sin mora al pagar al vencimiento",
+      "entrada": "Caso A pagado 26/09/2026",
+      "esperado": "Días mora 0, mora 0.00; total 100.73."
+    },
+    {
+      "id": "V10",
+      "escenario": "Equivalencia no autoriza dividir tasa efectiva",
+      "entrada": "TEA 24% anual frente a TNA 24% mensual",
+      "esperado": "TEA 24% se convierte como(1.24)^(1/12)-1; no equivale aTEM 2%."
+    },
+    {
+      "id": "V11",
+      "escenario": "La mora anterior no integra base de nueva mora",
+      "entrada": "Caso A consultado 01/10 y nuevamente 06/10 sin pagos",
+      "esperado": "El 06/10:10 días; calcular mora sobre 100.73, no 101.23. Mora 1.00; total 101.73."
+    },
+    {
+      "id": "V12",
+      "escenario": "Moneda incompatible",
+      "entrada": "CuentaPEN e ítemUSD",
+      "esperado": "Rechazar; no convertir moneda automáticamente."
+    },
+    {
+      "id": "V13",
+      "escenario": "Plazo superior al pactado",
+      "entrada": "Máximo cliente 3 meses; compra 4 cuotas",
+      "esperado": "Rechazar; no insertar compra ni cronograma."
+    }
+  ],
+  "comparacion_tasas": {
+    "TNA24_cap_mensual_TEM_fraccion": "0.02",
+    "TEA24_TEM_fraccion": "0.0180875824835106745313530841617513954339184072604"
+  }
+}

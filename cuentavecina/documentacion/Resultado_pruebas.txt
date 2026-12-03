@@ -1,0 +1,28 @@
+CuentaVecina: verificación de la versión para PythonAnywhere
+Fecha: 3 de diciembre de 2026
+
+Pruebas automáticas Python: 43 aprobadas, 0 fallidas.
+Comando: python -m unittest -v test_app test_fiel test_seed_presentation test_hosting
+
+Cobertura: cálculos financieros, controles por perfil, compras y pagos completos,
+casos de demostración en una sola base, persistencia tras reiniciar, WSGI,
+cookies seguras, validación de dominio y origen, protección CSRF y enlaces externos.
+
+Prueba adicional del configurador: creación inicial, dominio esperado,
+base SQLite en modo DELETE, segunda ejecución sin cambios y carga WSGI correctas.
+
+Frontend: sintaxis JavaScript y comprobaciones Node VM aprobadas.
+Se verificaron acceso vacío, salida debajo de Ayuda para los tres perfiles,
+Ayuda sin contraseñas, formulario de compra vacío y selección explícita de casos.
+Se verificaron las fechas de pago único, cuotas y múltiples vencimientos.
+
+Revisión visual en navegador: acceso real y vistas de prueba generadas con el
+código de la interfaz para panel del comercio, compra vacía y ejemplo de cuotas.
+No se realizó un recorrido autenticado completo mediante el navegador.
+
+Estado de publicación: paquete preparado. La carga y verificación en la cuenta
+PythonAnywhere del usuario están pendientes; estas pruebas no afirman que la
+aplicación ya esté publicada en ese servidor.
+
+Los cortes se recuperan al consultar la aplicación. Sin visitas no hay una
+tarea en segundo plano que los registre exactamente a la hora del corte.

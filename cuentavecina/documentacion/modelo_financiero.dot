@@ -1,0 +1,18 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.15", nodesep="0.35", ranksep="0.5", fontname="DejaVu Sans",dpi=180];
+ node [shape=record,fontname="DejaVu Sans",fontsize=10,style=filled,fillcolor="#F4F6F8",color="#495666",margin="0.10,0.07"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#536477",arrowsize=0.65];
+ accounts [label="{ACCOUNTS|PK id\ltienda, cliente, moneda\l}"];
+ purchases [label="{PURCHASES|PK id\lFK account_id\litems y condiciones JSON\lcapital y gracia\l}"];
+ obligations [label="{OBLIGATIONS|PK id\lFK purchase_id\lvencimiento\linterés, capital y cuota\l}"];
+ payments [label="{PAYMENTS|PK id\lFK account_id\lfecha e importe\lmedio y referencia\l}"];
+ allocations [label="{PAYMENT_ALLOCATIONS|PK id\lFK payment_id\lFK obligation_id (única)\lmora, interés y capital\l}"];
+ snapshots [label="{CUTOFF_SNAPSHOTS|PK id\lFK account_id\lcorte y reporte conservado\l}"];
+ {rank=same;purchases;payments;snapshots}
+ accounts -> purchases [label="1:N"];
+ accounts -> payments [label="1:N"];
+ accounts -> snapshots [label="1:N"];
+ purchases -> obligations [label="1:N"];
+ payments -> allocations [label="1:N"];
+ obligations -> allocations [label="1:0..1"];
+}
